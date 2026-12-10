@@ -24,6 +24,9 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
+// v1.1: estado del servicio (público)
+app.get('/api/health', (req, res) => res.json({ status: 'ok', version: '1.1' }));
+
 app.use('/auth', require('./routes/auth.routes'));
 
 // Perfil del usuario dueño del token (lo usa la interfaz al cargar)
