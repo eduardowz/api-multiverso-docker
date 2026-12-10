@@ -1,0 +1,33 @@
+{
+  "info": { "name": "API Multiverso - Seguridad", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "PEGA_AQUI_TU_JWT" }
+  ],
+  "item": [
+    { "name": "1. Sin token (401)", "request": { "method": "POST", "url": "{{baseUrl}}/api/misiones",
+      "header": [{ "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Misión de prueba\",\n  \"universo\": \"Tierra-616\",\n  \"riesgo\": \"alto\"\n}" } } },
+    { "name": "2. Token alterado (401)", "request": { "method": "GET", "url": "{{baseUrl}}/api/heroes",
+      "header": [{ "key": "Authorization", "value": "Bearer {{token}}ALTERADO" }] } },
+    { "name": "3. Ver perfil con token válido (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/perfil",
+      "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "4. Agente intenta crear misión (403)", "request": { "method": "POST", "url": "{{baseUrl}}/api/misiones",
+      "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Defender el Nexo\",\n  \"universo\": \"Tierra-616\",\n  \"riesgo\": \"alto\"\n}" } } },
+    { "name": "5a. Comandante crea misión (201)", "request": { "method": "POST", "url": "{{baseUrl}}/api/misiones",
+      "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Defender el Nexo\",\n  \"universo\": \"Tierra-616\",\n  \"riesgo\": \"alto\"\n}" } } },
+    { "name": "5b. Comandante despliega héroes (200)", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/misiones/1/asignar",
+      "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{\n  \"heroes\": [1, 3]\n}" } } },
+    { "name": "Extra. Validación de datos (400)", "request": { "method": "POST", "url": "{{baseUrl}}/api/misiones",
+      "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"\",\n  \"riesgo\": \"muchisimo\"\n}" } } },
+    { "name": "Extra. Recurso inexistente (404)", "request": { "method": "GET", "url": "{{baseUrl}}/api/heroes/999",
+      "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } },
+    { "name": "Extra. Director crea héroe (201)", "request": { "method": "POST", "url": "{{baseUrl}}/api/heroes",
+      "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Spider-Punk\",\n  \"alias\": \"Hobie Brown\",\n  \"universo\": \"Tierra-138\",\n  \"poder\": 80,\n  \"icono\": \"🎸\"\n}" } } }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "api-multiverso",
+  "version": "1.0.0",
+  "description": "API del Multiverso con OAuth (GitHub/Google) + JWT + Roles",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "test": "node tests/pruebas.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

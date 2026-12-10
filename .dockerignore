@@ -1,0 +1,12 @@
+node_modules
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+npm-debug.log
+tests
+postman_collection.json
+README.md
+Dockerfile
+.dockerignore

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centro de Mando del Multiverso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Inicio de sesión -->
+  <section id="vista-login" class="oculto">
+    <div class="login">
+      <div class="portal" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1>Centro de Mando del Multiverso</h1>
+      <p>Identifícate con tu cuenta para recibir tu credencial de acceso.</p>
+      <p id="login-aviso" class="aviso oculto"></p>
+      <div id="botones-proveedor" class="proveedores"></div>
+    </div>
+  </section>
+
+  <!-- Aplicación -->
+  <section id="vista-app" class="oculto">
+    <header class="barra">
+      <span class="marca">Multiverso</span>
+      <div class="usuario">
+        <img id="u-avatar" alt="">
+        <div><strong id="u-nombre"></strong><span id="u-rol" class="rol"></span></div>
+        <button id="btn-diag" class="btn sec">Diagnóstico</button>
+        <button id="btn-salir" class="btn sec">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button data-tab="heroes" class="activo">Héroes</button>
+      <button data-tab="misiones">Misiones</button>
+      <button data-tab="artefactos">Artefactos</button>
+    </nav>
+
+    <main><div id="grid" class="grid"></div></main>
+
+    <aside id="panel" class="panel">
+      <h3>Despliegue <span id="contador" class="badge">0</span></h3>
+      <ul id="lista-sel"><li class="vacio">Selecciona héroes en sus tarjetas</li></ul>
+      <p class="total">Poder acumulado <strong id="poder-total">0</strong></p>
+      <label>Misión destino <select id="sel-mision"></select></label>
+      <button id="btn-confirmar" class="btn">Confirmar despliegue</button>
+    </aside>
+
+    <aside id="diag" class="diag oculto">
+      <h3>Modo diagnóstico</h3>
+      <p class="mini">Contenido del token activo</p>
+      <pre id="diag-payload"></pre>
+      <p class="mini">Expira en <strong id="diag-exp"></strong></p>
+      <div class="diag-btns">
+        <button class="btn sec" data-prueba="sin">Sin token</button>
+        <button class="btn sec" data-prueba="alterado">Token alterado</button>
+        <button class="btn sec" data-prueba="expirado">Token expirado</button>
+        <button class="btn sec" data-prueba="valido">Token actual</button>
+      </div>
+      <pre id="diag-resultado">Elige una prueba contra GET /api/perfil</pre>
+    </aside>
+  </section>
+
+  <div id="toast" class="toast oculto" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
