@@ -146,3 +146,9 @@ Versión v1.1: se agrega `GET /api/health`. Se reconstruye la imagen, se reempla
 
 ### Publicación
 El entorno de entrega es Docker local: contenedor `multiverso`, puerto 3000, `http://localhost:3000`. Para volver a la versión anterior: `docker rm -f multiverso` y ejecutar `docker run` con la etiqueta `v1.0`.
+
+### Resultados obtenidos (09/12/2026)
+| Versión | Pruebas | Errores en carga | Promedio | p95 | Máximo |
+|---|---|---|---|---|---|
+| v1.0 | 20/20 | 0 de 200 | 15.6 ms | 29.6 ms | 47.0 ms |
+| v1.1 | 21/21 | 0 de 200 | 15.7 ms | 40.3 ms | 58.9 ms |
