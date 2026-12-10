@@ -142,7 +142,7 @@ Versión v1.1: se agrega `GET /api/health`. Se reconstruye la imagen, se reempla
 | Git / GitHub | Control de versiones y repositorio |
 | Docker | Construcción, etiquetado y ejecución |
 | Script de Node (`npm test`) | Pruebas automatizadas, regresión y carga básica |
-| Postman | Pruebas manuales (`postman_collection.json`) |
+| Postman | Pruebas manuales en la Unidad III (`postman_collection.json`) |
 
 ### Publicación
 El entorno de entrega es Docker local: contenedor `multiverso`, puerto 3000, `http://localhost:3000`. Para volver a la versión anterior: `docker rm -f multiverso` y ejecutar `docker run` con la etiqueta `v1.0`.
